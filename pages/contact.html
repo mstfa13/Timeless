@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Timeless - Get in Touch</title>
+    <meta name="description" content="Contact Timeless for questions about custom framed posters, orders, or customer support. We're here to help!">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>✨ Free shipping on orders over $75 | Use code TIMELESS10 for 10% off your first order ✨</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <a href="../index.html" class="logo">
+                Timeless
+            </a>
+            
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="shop.html?category=movies">Movies</a>
+                        <a href="shop.html?category=anime">Anime & Manga</a>
+                        <a href="shop.html?category=spotify">Spotify Playlists</a>
+                        <a href="shop.html?category=tv">TV Shows</a>
+                        <a href="shop.html?category=custom">Custom Orders</a>
+                        <a href="shop.html?category=gifts">Gift Sets</a>
+                        <a href="shop.html">View All</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="search-btn" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="account.html" class="account-btn" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="wishlist.html" class="wishlist-btn" aria-label="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <button class="cart-btn" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <ul>
+                <li><a href="shop.html">Shop All</a></li>
+                <li><a href="shop.html?category=movies">Movies</a></li>
+                <li><a href="shop.html?category=anime">Anime & Manga</a></li>
+                <li><a href="shop.html?category=spotify">Spotify Playlists</a></li>
+                <li><a href="shop.html?category=tv">TV Shows</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span class="subtotal-amount">$0.00</span>
+            </div>
+            <p class="cart-note">Shipping & taxes calculated at checkout</p>
+            <a href="checkout.html" class="btn btn-primary btn-full">Checkout</a>
+            <a href="cart.html" class="btn btn-secondary btn-full">View Cart</a>
+        </div>
+    </div>
+    <div class="cart-overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Get in Touch</h1>
+            <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-wrapper">
+                    <h2>Send Us a Message</h2>
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first-name">First Name *</label>
+                                <input type="text" id="first-name" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name">Last Name *</label>
+                                <input type="text" id="last-name" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number (Optional)</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="order">Order Inquiry</option>
+                                <option value="custom">Custom Design Request</option>
+                                <option value="shipping">Shipping Question</option>
+                                <option value="return">Return/Exchange</option>
+                                <option value="product">Product Question</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="order-number">Order Number (If applicable)</label>
+                            <input type="text" id="order-number" name="orderNumber" placeholder="TM1234567890">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" rows="6" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            Send Message
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+
+                    <div id="form-success" class="form-message success" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Thank you for contacting us! We'll get back to you within 24 hours.</p>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email Us</h3>
+                        <p>support@timeless.com</p>
+                        <p class="info-note">We respond within 24 hours</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Call Us</h3>
+                        <p>1-800-TIMELESS</p>
+                        <p class="info-note">Mon-Fri: 9AM - 6PM EST</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Visit Us</h3>
+                        <p>123 Gallery Street</p>
+                        <p>New York, NY 10001</p>
+                        <p class="info-note">By appointment only</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Business Hours</h3>
+                        <p>Monday - Friday: 9AM - 6PM</p>
+                        <p>Saturday: 10AM - 4PM</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+
+                    <div class="info-card whatsapp-card">
+                        <div class="info-icon whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3>WhatsApp Us</h3>
+                        <p>+20 10 17502109</p>
+                        <p class="info-note">Quick responses via WhatsApp</p>
+                        <a href="https://wa.me/201017502109" target="_blank" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Start Chat
+                        </a>
+                    </div>
+
+                    <div class="social-card">
+                        <h3>Follow Us</h3>
+                        <div class="social-links-large">
+                            <a href="https://www.instagram.com/timeless_posters/" target="_blank" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                                <span>@timeless_posters</span>
+                            </a>
+                            <a href="#" aria-label="Facebook">
+                                <i class="fab fa-facebook"></i>
+                                <span>/timeless</span>
+                            </a>
+                            <a href="#" aria-label="Pinterest">
+                                <i class="fab fa-pinterest"></i>
+                                <span>@timeless</span>
+                            </a>
+                            <a href="#" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                                <span>@timeless</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Link -->
+    <section class="faq-link-section">
+        <div class="container">
+            <div class="faq-link-card">
+                <div class="faq-content">
+                    <i class="fas fa-question-circle"></i>
+                    <div>
+                        <h3>Looking for Quick Answers?</h3>
+                        <p>Check out our FAQ page for answers to common questions</p>
+                    </div>
+                </div>
+                <a href="faq.html" class="btn btn-secondary">View FAQ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">TIMELESS</h3>
+                    <p>Capture your favorite moments in custom framed posters. Quality craftsmanship, timeless design.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/timeless_posters/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html?category=movies">Movie Posters</a></li>
+                        <li><a href="shop.html?category=anime">Anime Posters</a></li>
+                        <li><a href="shop.html?category=music">Music Posters</a></li>
+                        <li><a href="shop.html?category=tv-shows">TV Show Posters</a></li>
+                        <li><a href="#custom">Custom Orders</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="#shipping">Shipping Info</a></li>
+                        <li><a href="#returns">Returns</a></li>
+                        <li><a href="#size-guide">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#sustainability">Sustainability</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Timeless. All rights reserved. Made by <a href="https://www.instagram.com/fikrax.agency/" target="_blank" class="fikrax-link">FikraX</a></p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(10, 10, 10, 0.9) 100%);
+            padding: 6rem 0 4rem;
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .contact-section {
+            padding: 4rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-form-wrapper h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            color: var(--color-text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-message {
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-message.success {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid var(--color-success);
+            color: var(--color-success);
+        }
+
+        .form-message i {
+            font-size: 1.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .info-icon i {
+            font-size: 1.25rem;
+            color: var(--color-gold);
+        }
+
+        .info-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            color: var(--color-text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .info-note {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            opacity: 0.7;
+        }
+
+        /* WhatsApp Card */
+        .whatsapp-card {
+            border-color: rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-icon {
+            background: rgba(37, 211, 102, 0.1) !important;
+            color: #25D366 !important;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn i {
+            font-size: 1.25rem;
+        }
+
+        .social-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+        }
+
+        .social-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links-large {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .social-links-large a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+
+        .social-links-large a:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--color-gold);
+        }
+
+        .social-links-large i {
+            font-size: 1.5rem;
+        }
+
+        .faq-link-section {
+            padding: 0 0 4rem;
+        }
+
+        .faq-link-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .faq-content {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .faq-content i {
+            font-size: 3rem;
+            color: var(--color-gold);
+        }
+
+        .faq-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-content p {
+            color: var(--color-text-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-form .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-link-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .faq-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <script>
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const formData = {
+                firstName: document.getElementById('first-name').value,
+                lastName: document.getElementById('last-name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                orderNumber: document.getElementById('order-number').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // In production, send to server
+            console.log('Contact form submitted:', formData);
+
+            // Store in localStorage
+            const contacts = JSON.parse(localStorage.getItem('timeless_contacts') || '[]');
+            contacts.push(formData);
+            localStorage.setItem('timeless_contacts', JSON.stringify(contacts));
+
+            // Show success message
+            document.getElementById('contact-form').style.display = 'none';
+            document.getElementById('form-success').style.display = 'flex';
+
+            // Reset form after 5 seconds
+            setTimeout(() => {
+                document.getElementById('contact-form').reset();
+                document.getElementById('contact-form').style.display = 'block';
+                document.getElementById('form-success').style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

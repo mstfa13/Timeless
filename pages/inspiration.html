@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspiration | Timeless - Gallery & Room Ideas</title>
+    <meta name="description" content="Get inspired by real customer spaces and room ideas featuring Timeless custom framed posters. See how others style their walls.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section */
+        .inspiration-hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.9) 0%, rgba(20, 20, 20, 0.85) 100%),
+                        url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1920') center/cover;
+            position: relative;
+            text-align: center;
+        }
+
+        .inspiration-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+        }
+
+        .inspiration-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--color-gold);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+        }
+
+        .inspiration-hero h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .inspiration-hero h1 span {
+            color: var(--color-gold);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--color-gold);
+        }
+
+        .hero-stat-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Gallery Filter */
+        .gallery-filter {
+            padding: 2rem 0;
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 50px;
+            color: var(--color-text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--color-gold);
+            color: var(--color-gold);
+        }
+
+        .filter-btn.active {
+            background: var(--color-gold);
+            border-color: var(--color-gold);
+            color: var(--color-dark);
+        }
+
+        /* Masonry Gallery */
+        .gallery-section {
+            padding: 4rem 0;
+        }
+
+        .masonry-grid {
+            column-count: 4;
+            column-gap: 1.5rem;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.9) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-category {
+            font-size: 0.875rem;
+            color: var(--color-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-location {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gallery-actions {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-dark);
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--color-gold);
+            transform: scale(1.1);
+        }
+
+        /* Room Ideas Section */
+        .room-ideas {
+            padding: 6rem 0;
+            background: var(--color-surface);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--color-text-secondary);
+            font-size: 1.125rem;
+        }
+
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .room-card {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .room-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .room-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .room-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+        }
+
+        .room-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--color-gold);
+            color: var(--color-dark);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-bottom: 0.75rem;
+        }
+
+        .room-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .room-info p {
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Styling Tips */
+        .tips-section {
+            padding: 6rem 0;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .tip-card {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+
+        .tip-card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-5px);
+        }
+
+        .tip-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .tip-icon i {
+            font-size: 1.75rem;
+            color: var(--color-gold);
+        }
+
+        .tip-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .tip-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Customer Showcase */
+        .showcase-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(10, 10, 10, 0.95) 100%);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .showcase-content h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .showcase-content h2 span {
+            color: var(--color-gold);
+        }
+
+        .showcase-content p {
+            color: var(--color-text-secondary);
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .showcase-quote {
+            padding: 1.5rem;
+            background: var(--color-surface);
+            border-left: 3px solid var(--color-gold);
+            margin: 2rem 0;
+        }
+
+        .showcase-quote p {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .showcase-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .showcase-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info strong {
+            display: block;
+            color: var(--color-text);
+        }
+
+        .author-info span {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .showcase-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .showcase-images img {
+            width: 100%;
+            border-radius: var(--border-radius);
+        }
+
+        .showcase-images img:first-child {
+            grid-row: span 2;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Submit Section */
+        .submit-section {
+            padding: 6rem 0;
+            text-align: center;
+            background: var(--color-surface);
+        }
+
+        .submit-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .submit-content h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .submit-content p {
+            color: var(--color-text-secondary);
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+        }
+
+        .submit-perks {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .submit-perk {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .submit-perk i {
+            color: var(--color-gold);
+            font-size: 1.25rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--color-border);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+        }
+
+        .upload-area h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-area p {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin: 0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: var(--color-text-secondary);
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 2rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            background: var(--color-surface);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .lightbox-image {
+            position: relative;
+        }
+
+        .lightbox-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lightbox-info {
+            padding: 2rem;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--color-dark);
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+
+            .room-grid,
+            .tips-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lightbox-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .inspiration-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .masonry-grid {
+                column-count: 1;
+            }
+
+            .room-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .submit-perks {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>✨ Free shipping on orders over $75 | Use code TIMELESS10 for 10% off your first order ✨</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <a href="../index.html" class="logo">
+                Timeless
+            </a>
+            
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="shop.html?category=movies">Movies</a>
+                        <a href="shop.html?category=anime">Anime & Manga</a>
+                        <a href="shop.html?category=spotify">Spotify Playlists</a>
+                        <a href="shop.html?category=tv">TV Shows</a>
+                        <a href="shop.html?category=custom">Custom Orders</a>
+                        <a href="shop.html?category=gifts">Gift Sets</a>
+                        <a href="shop.html">View All</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="inspiration.html" class="active">Inspiration</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="search-btn" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="account.html" class="account-btn" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="wishlist.html" class="wishlist-btn" aria-label="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <button class="cart-btn" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <ul>
+                <li><a href="shop.html">Shop All</a></li>
+                <li><a href="shop.html?category=movies">Movies</a></li>
+                <li><a href="shop.html?category=anime">Anime & Manga</a></li>
+                <li><a href="shop.html?category=spotify">Spotify Playlists</a></li>
+                <li><a href="shop.html?category=tv">TV Shows</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span class="subtotal-amount">$0.00</span>
+            </div>
+            <p class="cart-note">Shipping & taxes calculated at checkout</p>
+            <a href="checkout.html" class="btn btn-primary btn-full">Checkout</a>
+            <a href="cart.html" class="btn btn-secondary btn-full">View Cart</a>
+        </div>
+    </div>
+    <div class="cart-overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="inspiration-hero">
+        <div class="container">
+            <span class="hero-badge">Inspiration Gallery</span>
+            <h1>See How Others <span>Style</span> Their Spaces</h1>
+            <p class="hero-subtitle">
+                Browse through real customer photos and curated room ideas to find the perfect 
+                inspiration for your own gallery wall.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">2,500+</div>
+                    <div class="hero-stat-label">Customer Photos</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">150+</div>
+                    <div class="hero-stat-label">Room Ideas</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">50K+</div>
+                    <div class="hero-stat-label">Inspired Customers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Filter -->
+    <section class="gallery-filter">
+        <div class="container">
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All Spaces</button>
+                <button class="filter-btn" data-filter="living">Living Room</button>
+                <button class="filter-btn" data-filter="bedroom">Bedroom</button>
+                <button class="filter-btn" data-filter="office">Home Office</button>
+                <button class="filter-btn" data-filter="gaming">Gaming Setup</button>
+                <button class="filter-btn" data-filter="gallery">Gallery Wall</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masonry Gallery -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="masonry-grid" id="gallery-grid">
+                <div class="gallery-item" data-category="living">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&h=800&fit=crop" alt="Modern living room with movie posters">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Living Room</span>
+                        <h4 class="gallery-title">Cinematic Corner</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> Brooklyn, NY</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="bedroom">
+                    <img src="https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?w=600&h=700&fit=crop" alt="Minimalist bedroom with anime poster">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Bedroom</span>
+                        <h4 class="gallery-title">Anime Dreams</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> Los Angeles, CA</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="office">
+                    <img src="https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=600&h=900&fit=crop" alt="Home office with framed posters">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Home Office</span>
+                        <h4 class="gallery-title">Creative Workspace</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> Austin, TX</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="gaming">
+                    <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=600&h=600&fit=crop" alt="Gaming setup with neon and posters">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Gaming Setup</span>
+                        <h4 class="gallery-title">RGB Paradise</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> Seattle, WA</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="gallery">
+                    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&h=750&fit=crop" alt="Gallery wall with multiple posters">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Gallery Wall</span>
+                        <h4 class="gallery-title">The Collector</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> Chicago, IL</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="living">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=850&fit=crop" alt="Elegant living space">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Living Room</span>
+                        <h4 class="gallery-title">Elegant Escape</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> Miami, FL</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="bedroom">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=650&fit=crop" alt="Cozy bedroom setup">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Bedroom</span>
+                        <h4 class="gallery-title">Cozy Vibes</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> Denver, CO</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="office">
+                    <img src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?w=600&h=700&fit=crop" alt="Modern office space">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Home Office</span>
+                        <h4 class="gallery-title">Focus Zone</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> Portland, OR</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="gaming">
+                    <img src="https://images.unsplash.com/photo-1616588589676-62b3bd4ff6d2?w=600&h=800&fit=crop" alt="Gaming corner">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Gaming Setup</span>
+                        <h4 class="gallery-title">Gamer's Haven</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> Atlanta, GA</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="gallery">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=750&fit=crop" alt="Artsy gallery wall">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Gallery Wall</span>
+                        <h4 class="gallery-title">Curated Chaos</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> San Francisco, CA</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="living">
+                    <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=600&h=700&fit=crop" alt="Contemporary living">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Living Room</span>
+                        <h4 class="gallery-title">Contemporary Cool</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> Phoenix, AZ</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="bedroom">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&h=600&fit=crop" alt="Stylish bedroom">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Bedroom</span>
+                        <h4 class="gallery-title">Night Owl's Nest</h4>
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> Nashville, TN</span>
+                    </div>
+                    <div class="gallery-actions">
+                        <button class="action-btn"><i class="far fa-heart"></i></button>
+                        <button class="action-btn"><i class="fas fa-share"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Room Ideas -->
+    <section class="room-ideas">
+        <div class="container">
+            <div class="section-header">
+                <h2>Room Ideas</h2>
+                <p>Curated layouts and styling suggestions for every space</p>
+            </div>
+            <div class="room-grid">
+                <div class="room-card">
+                    <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?w=600&h=800&fit=crop" alt="Gallery wall layout">
+                    <div class="room-info">
+                        <span class="room-tag">Tutorial</span>
+                        <h3>Perfect Gallery Wall</h3>
+                        <p>How to create a balanced multi-poster display</p>
+                    </div>
+                </div>
+                <div class="room-card">
+                    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&h=800&fit=crop" alt="Above bed poster">
+                    <div class="room-info">
+                        <span class="room-tag">Bedroom</span>
+                        <h3>Above The Bed</h3>
+                        <p>The perfect statement piece placement</p>
+                    </div>
+                </div>
+                <div class="room-card">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=800&fit=crop" alt="Office inspiration">
+                    <div class="room-info">
+                        <span class="room-tag">Office</span>
+                        <h3>Productive Space</h3>
+                        <p>Inspire creativity in your workspace</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Styling Tips -->
+    <section class="tips-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Styling Tips</h2>
+                <p>Expert advice to help you create the perfect display</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Size Matters</h3>
+                    <p>Choose a poster size that's 2/3 to 3/4 the width of your furniture for perfect proportions.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Eye Level Rule</h3>
+                    <p>Hang your poster so the center is at eye level (57-60 inches from the floor).</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Frame Harmony</h3>
+                    <p>Match frame colors to your room's accent colors or keep it neutral with black or white.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Light It Up</h3>
+                    <p>Use picture lights or track lighting to make your posters the focal point of the room.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Showcase -->
+    <section class="showcase-section">
+        <div class="container">
+            <div class="showcase-grid">
+                <div class="showcase-content">
+                    <h2>Real Stories, Real <span>Spaces</span></h2>
+                    <p>
+                        Every week, we feature customers who have transformed their homes with Timeless posters. 
+                        From cozy bedrooms to impressive gaming setups, see how our community brings their 
+                        passions to life.
+                    </p>
+                    <div class="showcase-quote">
+                        <p>
+                            "I've been collecting movie posters for years, but Timeless quality is on another level. 
+                            My living room finally looks like the home theater I always dreamed of."
+                        </p>
+                        <div class="showcase-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Customer">
+                            <div class="author-info">
+                                <strong>Michael Torres</strong>
+                                <span>Featured Collector of the Month</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="shop.html" class="btn btn-primary">Start Your Collection</a>
+                </div>
+                <div class="showcase-images">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=600&fit=crop" alt="Customer space 1">
+                    <img src="https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?w=400&h=290&fit=crop" alt="Customer space 2">
+                    <img src="https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=400&h=290&fit=crop" alt="Customer space 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Submit Your Space -->
+    <section class="submit-section">
+        <div class="container">
+            <div class="submit-content">
+                <h2>Share Your Space</h2>
+                <p>Got a Timeless poster on your wall? We'd love to see it! Submit your photo for a chance to be featured.</p>
+                <div class="submit-perks">
+                    <div class="submit-perk">
+                        <i class="fas fa-tag"></i>
+                        <span>20% off your next order</span>
+                    </div>
+                    <div class="submit-perk">
+                        <i class="fas fa-star"></i>
+                        <span>Featured on our gallery</span>
+                    </div>
+                    <div class="submit-perk">
+                        <i class="fab fa-instagram"></i>
+                        <span>Shared on our socials</span>
+                    </div>
+                </div>
+                <div class="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h4>Drag & Drop Your Photo</h4>
+                    <p>or click to browse • JPG, PNG up to 10MB</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Space?</h2>
+            <p>Browse our collection and find the perfect piece for your wall.</p>
+            <a href="shop.html" class="btn btn-primary">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">TIMELESS</h3>
+                    <p>Capture your favorite moments in custom framed posters. Quality craftsmanship, timeless design.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/timeless_posters/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html?category=movies">Movie Posters</a></li>
+                        <li><a href="shop.html?category=anime">Anime Posters</a></li>
+                        <li><a href="shop.html?category=music">Music Posters</a></li>
+                        <li><a href="shop.html?category=tv-shows">TV Show Posters</a></li>
+                        <li><a href="#custom">Custom Orders</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="#shipping">Shipping Info</a></li>
+                        <li><a href="#returns">Returns</a></li>
+                        <li><a href="#size-guide">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="inspiration.html">Inspiration</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Timeless. All rights reserved. Made by <a href="https://www.instagram.com/fikrax.agency/" target="_blank" class="fikrax-link">FikraX</a></p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+
+    <script>
+        // Gallery filter functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+
+                    // Update active button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // Filter items
+                    galleryItems.forEach(item => {
+                        if (filter === 'all' || item.dataset.category === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Like button functionality
+            document.querySelectorAll('.action-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const icon = btn.querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        icon.style.color = '#e74c3c';
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        icon.style.color = '';
+                    }
+                });
+            });
+
+            // Upload area click
+            document.querySelector('.upload-area')?.addEventListener('click', () => {
+                alert('Photo upload would open a file picker here. This is a demo.');
+            });
+        });
+    </script>
+</body>
+</html>

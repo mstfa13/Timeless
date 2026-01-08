@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Timeless - Custom Framed Posters</title>
+    <meta name="description" content="Complete your order for custom framed posters from Timeless. Secure checkout and fast shipping.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>✨ Free shipping on orders over $75 | Use code TIMELESS10 for 10% off your first order ✨</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <a href="../index.html" class="logo">
+                Timeless
+            </a>
+            
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="shop.html?category=movies">Movies</a>
+                        <a href="shop.html?category=anime">Anime & Manga</a>
+                        <a href="shop.html?category=spotify">Spotify Playlists</a>
+                        <a href="shop.html?category=tv">TV Shows</a>
+                        <a href="shop.html?category=custom">Custom Orders</a>
+                        <a href="shop.html?category=gifts">Gift Sets</a>
+                        <a href="shop.html">View All</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="search-btn" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="account.html" class="account-btn" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="wishlist.html" class="wishlist-btn" aria-label="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <button class="cart-btn" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <ul>
+                <li><a href="shop.html">Shop All</a></li>
+                <li><a href="shop.html?category=movies">Movies</a></li>
+                <li><a href="shop.html?category=anime">Anime & Manga</a></li>
+                <li><a href="shop.html?category=spotify">Spotify Playlists</a></li>
+                <li><a href="shop.html?category=tv">TV Shows</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span class="subtotal-amount">$0.00</span>
+            </div>
+            <p class="cart-note">Shipping & taxes calculated at checkout</p>
+            <a href="checkout.html" class="btn btn-primary btn-full">Checkout</a>
+            <a href="cart.html" class="btn btn-secondary btn-full">View Cart</a>
+        </div>
+    </div>
+    <div class="cart-overlay"></div>
+
+    <!-- Checkout Progress -->
+    <section class="checkout-progress">
+        <div class="container">
+            <div class="progress-steps">
+                <div class="step completed">
+                    <div class="step-circle">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <span class="step-label">Cart</span>
+                </div>
+                <div class="step-line completed"></div>
+                <div class="step active">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Information</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Payment</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Content -->
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-grid">
+                <!-- Left Column - Forms -->
+                <div class="checkout-forms">
+                    <!-- Contact Information -->
+                    <div class="checkout-card">
+                        <div class="card-header">
+                            <h2>Contact Information</h2>
+                            <p>Already have an account? <a href="#login">Log in</a></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required>
+                            </div>
+                            <small>We'll send your order confirmation here</small>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <label for="newsletter">Keep me updated on exclusive offers and new releases</label>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Address -->
+                    <div class="checkout-card">
+                        <div class="card-header">
+                            <h2>Shipping Address</h2>
+                        </div>
+                        <form id="shipping-form" autocomplete="on">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first-name">First Name *</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-user input-icon"></i>
+                                        <input type="text" id="first-name" name="firstName" placeholder="John" autocomplete="given-name" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">Last Name *</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-user input-icon"></i>
+                                        <input type="text" id="last-name" name="lastName" placeholder="Doe" autocomplete="family-name" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="address">Address *</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-home input-icon"></i>
+                                    <input type="text" id="address" name="address" placeholder="123 Main Street" autocomplete="street-address" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="apartment">Apartment, Suite, etc. (Optional)</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-building input-icon"></i>
+                                    <input type="text" id="apartment" name="apartment" placeholder="Apt 4B" autocomplete="address-line2">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-city input-icon"></i>
+                                        <input type="text" id="city" name="city" placeholder="New York" autocomplete="address-level2" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="state">State *</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-map-marker-alt input-icon"></i>
+                                        <select id="state" name="state" autocomplete="address-level1" required>
+                                        <option value="">Select a state</option>
+                                        <option value="AL">Alabama</option>
+                                        <option value="AK">Alaska</option>
+                                        <option value="AZ">Arizona</option>
+                                        <option value="AR">Arkansas</option>
+                                        <option value="CA">California</option>
+                                        <option value="CO">Colorado</option>
+                                        <option value="CT">Connecticut</option>
+                                        <option value="DE">Delaware</option>
+                                        <option value="FL">Florida</option>
+                                        <option value="GA">Georgia</option>
+                                        <option value="HI">Hawaii</option>
+                                        <option value="ID">Idaho</option>
+                                        <option value="IL">Illinois</option>
+                                        <option value="IN">Indiana</option>
+                                        <option value="IA">Iowa</option>
+                                        <option value="KS">Kansas</option>
+                                        <option value="KY">Kentucky</option>
+                                        <option value="LA">Louisiana</option>
+                                        <option value="ME">Maine</option>
+                                        <option value="MD">Maryland</option>
+                                        <option value="MA">Massachusetts</option>
+                                        <option value="MI">Michigan</option>
+                                        <option value="MN">Minnesota</option>
+                                        <option value="MS">Mississippi</option>
+                                        <option value="MO">Missouri</option>
+                                        <option value="MT">Montana</option>
+                                        <option value="NE">Nebraska</option>
+                                        <option value="NV">Nevada</option>
+                                        <option value="NH">New Hampshire</option>
+                                        <option value="NJ">New Jersey</option>
+                                        <option value="NM">New Mexico</option>
+                                        <option value="NY">New York</option>
+                                        <option value="NC">North Carolina</option>
+                                        <option value="ND">North Dakota</option>
+                                        <option value="OH">Ohio</option>
+                                        <option value="OK">Oklahoma</option>
+                                        <option value="OR">Oregon</option>
+                                        <option value="PA">Pennsylvania</option>
+                                        <option value="RI">Rhode Island</option>
+                                        <option value="SC">South Carolina</option>
+                                        <option value="SD">South Dakota</option>
+                                        <option value="TN">Tennessee</option>
+                                        <option value="TX">Texas</option>
+                                        <option value="UT">Utah</option>
+                                        <option value="VT">Vermont</option>
+                                        <option value="VA">Virginia</option>
+                                        <option value="WA">Washington</option>
+                                        <option value="WV">West Virginia</option>
+                                        <option value="WI">Wisconsin</option>
+                                        <option value="WY">Wyoming</option>
+                                    </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="zip">ZIP/Postal Code *</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-mail-bulk input-icon"></i>
+                                        <input type="text" id="zip" name="zip" placeholder="10001" autocomplete="postal-code" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-phone input-icon"></i>
+                                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567" autocomplete="tel" required>
+                                </div>
+                                <small>For delivery updates</small>
+                            </div>
+                            
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="save-info" name="saveInfo">
+                                <label for="save-info">Save this information for next time</label>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Shipping Method -->
+                    <div class="checkout-card">
+                        <div class="card-header">
+                            <h2>Shipping Method</h2>
+                        </div>
+                        <div class="shipping-options">
+                            <label class="shipping-option">
+                                <input type="radio" name="shipping" value="standard" checked>
+                                <div class="option-content">
+                                    <div class="option-info">
+                                        <span class="option-name">Standard Shipping</span>
+                                        <span class="option-time">5-7 business days</span>
+                                    </div>
+                                    <span class="option-price" id="standard-shipping-price">$5.99</span>
+                                </div>
+                            </label>
+                            <label class="shipping-option">
+                                <input type="radio" name="shipping" value="express">
+                                <div class="option-content">
+                                    <div class="option-info">
+                                        <span class="option-name">Express Shipping</span>
+                                        <span class="option-time">2-3 business days</span>
+                                    </div>
+                                    <span class="option-price">$12.99</span>
+                                </div>
+                            </label>
+                            <label class="shipping-option">
+                                <input type="radio" name="shipping" value="overnight">
+                                <div class="option-content">
+                                    <div class="option-info">
+                                        <span class="option-name">Overnight Shipping</span>
+                                        <span class="option-time">1 business day</span>
+                                    </div>
+                                    <span class="option-price">$24.99</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Payment Information -->
+                    <div class="checkout-card">
+                        <div class="card-header">
+                            <h2>Payment Information</h2>
+                            <div class="payment-icons">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fab fa-cc-amex"></i>
+                                <i class="fab fa-cc-discover"></i>
+                                <i class="fab fa-cc-paypal"></i>
+                            </div>
+                        </div>
+                        <p class="payment-note" style="color: var(--color-text-secondary); font-size: 0.875rem; margin-bottom: 1rem;">Payment will be collected upon delivery or via invoice.</p>
+                        <form id="payment-form" autocomplete="off">
+                            <div class="form-group">
+                                <label for="card-number">Card Number (Optional)</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-credit-card input-icon"></i>
+                                    <input type="text" id="card-number" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="card-name">Cardholder Name (Optional)</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user input-icon"></i>
+                                    <input type="text" id="card-name" name="cardName" placeholder="JOHN DOE" autocomplete="cc-name">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry">Expiration Date (Optional)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-calendar input-icon"></i>
+                                        <input type="text" id="expiry" name="expiry" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV (Optional)</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-lock input-icon"></i>
+                                        <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" autocomplete="cc-csc">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="billing-same" name="billingSame" checked>
+                                <label for="billing-same">Billing address same as shipping</label>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="checkout-navigation">
+                        <a href="cart.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Return to Cart
+                        </a>
+                        <button type="button" class="btn btn-primary" id="complete-order-btn">
+                            <span>Complete Order</span>
+                            <i class="fas fa-lock"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column - Order Summary -->
+                <div class="checkout-sidebar">
+                    <div class="order-summary-card sticky">
+                        <h3>Order Summary</h3>
+                        
+                        <div class="summary-items" id="summary-items">
+                            <!-- Cart items will be inserted here -->
+                        </div>
+                        
+                        <div class="summary-totals">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="checkout-subtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row" id="discount-row" style="display: none;">
+                                <span>Discount</span>
+                                <span id="checkout-discount" class="discount-amount">-$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Shipping</span>
+                                <span id="checkout-shipping">$5.99</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax (estimated)</span>
+                                <span id="checkout-tax">$0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="checkout-total">$0.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="promo-code-section">
+                            <button class="promo-toggle" id="promo-toggle">
+                                <span>Have a promo code?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="promo-input-wrapper" id="promo-input-wrapper">
+                                <div class="promo-input-group">
+                                    <input type="text" id="checkout-promo-code" placeholder="Enter code">
+                                    <button id="apply-promo-btn">Apply</button>
+                                </div>
+                                <p class="promo-message" id="promo-message"></p>
+                            </div>
+                        </div>
+                        
+                        <div class="trust-badges">
+                            <div class="trust-badge">
+                                <i class="fas fa-lock"></i>
+                                <span>Secure Checkout</span>
+                            </div>
+                            <div class="trust-badge">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Buyer Protection</span>
+                            </div>
+                            <div class="trust-badge">
+                                <i class="fas fa-undo"></i>
+                                <span>30-Day Returns</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-logo">TIMELESS</h3>
+                    <p>Capture your favorite moments in custom framed posters. Quality craftsmanship, timeless design.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/timeless_posters/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html?category=movies">Movie Posters</a></li>
+                        <li><a href="shop.html?category=anime">Anime Posters</a></li>
+                        <li><a href="shop.html?category=music">Music Posters</a></li>
+                        <li><a href="shop.html?category=tv-shows">TV Show Posters</a></li>
+                        <li><a href="#custom">Custom Orders</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#shipping">Shipping Info</a></li>
+                        <li><a href="#returns">Returns</a></li>
+                        <li><a href="#size-guide">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#sustainability">Sustainability</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Timeless. All rights reserved. Made by <a href="https://www.instagram.com/fikrax.agency/" target="_blank" class="fikrax-link">FikraX</a></p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/checkout.js"></script>
+</body>
+</html>

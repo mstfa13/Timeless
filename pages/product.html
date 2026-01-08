@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium custom framed poster at Timeless">
+    <title>Product | Timeless</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/product.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>✨ Free shipping on orders over $75 | Use code TIMELESS10 for 10% off your first order ✨</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <a href="../index.html" class="logo">
+                Timeless
+            </a>
+            
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="shop.html?category=movies">Movies</a>
+                        <a href="shop.html?category=anime">Anime & Manga</a>
+                        <a href="shop.html?category=spotify">Spotify Playlists</a>
+                        <a href="shop.html?category=tv">TV Shows</a>
+                        <a href="shop.html?category=custom">Custom Orders</a>
+                        <a href="shop.html?category=gifts">Gift Sets</a>
+                        <a href="shop.html">View All</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="search-btn" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="account.html" class="account-btn" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="wishlist.html" class="wishlist-btn" aria-label="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <button class="cart-btn" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <ul>
+                <li><a href="shop.html">Shop All</a></li>
+                <li><a href="shop.html?category=movies">Movies</a></li>
+                <li><a href="shop.html?category=anime">Anime & Manga</a></li>
+                <li><a href="shop.html?category=spotify">Spotify Playlists</a></li>
+                <li><a href="shop.html?category=tv">TV Shows</a></li>
+                <li><a href="customize.html">Customize</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="search-modal">
+        <div class="search-modal-content">
+            <button class="close-search"><i class="fas fa-times"></i></button>
+            <h2>Search</h2>
+            <form class="search-form">
+                <input type="text" placeholder="Search for posters..." id="search-input">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span class="subtotal-amount">$0.00</span>
+            </div>
+            <p class="cart-note">Shipping & taxes calculated at checkout</p>
+            <a href="checkout.html" class="btn btn-primary btn-full">Checkout</a>
+            <a href="cart.html" class="btn btn-secondary btn-full">View Cart</a>
+        </div>
+    </div>
+    <div class="cart-overlay"></div>
+
+    <!-- Product Content -->
+    <main class="product-page">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a>
+                <span>/</span>
+                <a href="shop.html">Shop</a>
+                <span>/</span>
+                <a href="shop.html" id="category-link">Category</a>
+                <span>/</span>
+                <span id="product-name">Product</span>
+            </nav>
+
+            <div class="product-layout">
+                <!-- Product Images -->
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <img src="" alt="" id="main-image" class="main-image">
+                        <button class="zoom-btn" id="zoom-btn">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                    </div>
+                    <div class="thumbnail-list" id="thumbnail-list">
+                        <!-- Thumbnails will be generated -->
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info-section">
+                    <span class="product-category" id="product-category">Category</span>
+                    <h1 id="product-title">Product Title</h1>
+                    
+                    <div class="product-rating" id="product-rating">
+                        <div class="stars"></div>
+                        <span class="rating-text"></span>
+                    </div>
+
+                    <p class="product-description" id="product-description">
+                        Product description goes here.
+                    </p>
+
+                    <div class="product-price-section">
+                        <div class="price-display">
+                            <span class="original-price" id="original-price"></span>
+                            <span class="current-price" id="current-price">$0.00</span>
+                        </div>
+                        <p class="price-note">Price updates based on your selections</p>
+                    </div>
+
+                    <!-- Size Selection -->
+                    <div class="option-section">
+                        <div class="option-header">
+                            <h3>Size</h3>
+                            <a href="size-guide.html" class="size-guide-link">
+                                <i class="fas fa-ruler"></i> Size Guide
+                            </a>
+                        </div>
+                        <div class="size-options" id="size-options">
+                            <!-- Generated dynamically -->
+                        </div>
+                        <p class="size-dimensions" id="size-dimensions"></p>
+                    </div>
+
+                    <!-- Frame Selection -->
+                    <div class="option-section">
+                        <h3>Frame Color</h3>
+                        <div class="frame-options" id="frame-options">
+                            <!-- Generated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Finish Selection -->
+                    <div class="option-section">
+                        <h3>Paper Finish</h3>
+                        <div class="finish-options" id="finish-options">
+                            <!-- Generated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Quantity & Add to Cart -->
+                    <div class="add-to-cart-section">
+                        <div class="quantity-selector">
+                            <button id="qty-minus"><i class="fas fa-minus"></i></button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button id="qty-plus"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <button class="btn btn-primary btn-large add-to-cart-btn" id="add-to-cart">
+                            <i class="fas fa-shopping-bag"></i> Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Wishlist & Share -->
+                    <div class="secondary-actions">
+                        <button class="wishlist-toggle" id="wishlist-toggle">
+                            <i class="far fa-heart"></i> Add to Wishlist
+                        </button>
+                        <button class="share-btn" id="share-btn">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                    </div>
+
+                    <!-- Product Features -->
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-truck"></i>
+                            <span>Free shipping over $75</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-undo"></i>
+                            <span>30-day returns</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure checkout</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-box"></i>
+                            <span>Ships in 3-5 days</span>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Sections -->
+                    <div class="product-accordions">
+                        <div class="accordion">
+                            <button class="accordion-header active">
+                                <span>Product Details</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-content open">
+                                <ul id="product-details-list">
+                                    <li>Premium 200gsm museum-quality paper</li>
+                                    <li>Fade-resistant archival inks</li>
+                                    <li>Handcrafted solid wood frame</li>
+                                    <li>Crystal-clear acrylic glass protection</li>
+                                    <li>Ready to hang with included hardware</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion">
+                            <button class="accordion-header">
+                                <span>Shipping Information</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p>All orders are carefully packaged and shipped within 3-5 business days. We offer:</p>
+                                <ul>
+                                    <li>Standard Shipping (5-7 days): $5.99</li>
+                                    <li>Express Shipping (2-3 days): $12.99</li>
+                                    <li>Overnight Shipping: $24.99</li>
+                                    <li>FREE shipping on orders over $75</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion">
+                            <button class="accordion-header">
+                                <span>Returns & Exchanges</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p>We want you to love your purchase. If you're not completely satisfied:</p>
+                                <ul>
+                                    <li>30-day return window for unused items</li>
+                                    <li>Free returns on defective products</li>
+                                    <li>Exchange for different size/frame available</li>
+                                    <li>Custom orders are final sale</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <section class="related-products">
+                <div class="section-header">
+                    <h2>You May Also Like</h2>
+                </div>
+                <div class="products-grid" id="related-products">
+                    <!-- Generated dynamically -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Image Zoom Modal -->
+    <div class="zoom-modal" id="zoom-modal">
+        <button class="close-zoom"><i class="fas fa-times"></i></button>
+        <img src="" alt="" id="zoom-image">
+    </div>
+
+    <!-- Share Modal -->
+    <div class="share-modal" id="share-modal">
+        <div class="share-modal-content">
+            <h3>Share This Product</h3>
+            <div class="share-options">
+                <a href="#" class="share-option" data-platform="facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="#" class="share-option" data-platform="twitter">
+                    <i class="fab fa-twitter"></i>
+                    <span>Twitter</span>
+                </a>
+                <a href="#" class="share-option" data-platform="pinterest">
+                    <i class="fab fa-pinterest-p"></i>
+                    <span>Pinterest</span>
+                </a>
+                <a href="#" class="share-option" data-platform="email">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+                <button class="share-option" id="copy-link">
+                    <i class="fas fa-link"></i>
+                    <span>Copy Link</span>
+                </button>
+            </div>
+            <button class="btn btn-secondary btn-full close-share">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="../index.html" class="footer-logo">Timeless</a>
+                    <p>Premium custom framed posters celebrating your favorite moments.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/timeless_posters/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="shop.html?category=movies">Movies</a></li>
+                        <li><a href="shop.html?category=anime">Anime</a></li>
+                        <li><a href="shop.html?category=spotify">Spotify</a></li>
+                        <li><a href="shop.html?category=tv">TV Shows</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="shipping.html">Shipping</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Timeless. All rights reserved. Made by <a href="https://www.instagram.com/fikrax.agency/" target="_blank" class="fikrax-link">FikraX</a></p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/product.js"></script>
+</body>
+</html>

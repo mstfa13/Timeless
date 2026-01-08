@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Orders | Timeless - Create Your Perfect Poster</title>
+    <meta name="description" content="Create your own custom framed poster at Timeless. Upload your image or choose from our templates. Premium quality, endless possibilities.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Hero Section */
+        .customize-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.95) 0%, rgba(20, 20, 20, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1513519245088-0e12902e35a6?w=1920') center/cover;
+            position: relative;
+            text-align: center;
+        }
+
+        .customize-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+        }
+
+        .customize-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--color-gold);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+        }
+
+        .customize-hero h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .customize-hero h1 span {
+            color: var(--color-gold);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 6rem 0;
+            background: var(--color-surface);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .step-card::after {
+            content: '';
+            position: absolute;
+            top: 3.5rem;
+            right: -1rem;
+            width: 2rem;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-gold), transparent);
+        }
+
+        .step-card:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-black);
+        }
+
+        .step-card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Customizer Section */
+        .customizer-section {
+            padding: 6rem 0;
+        }
+
+        .customizer-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        /* Preview Area */
+        .preview-area {
+            position: sticky;
+            top: 120px;
+        }
+
+        .preview-frame {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .preview-image {
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .preview-image .frame-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 20px solid #1a1a1a;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5), 0 10px 40px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+
+        .preview-image .frame-border.black { border-color: #1a1a1a; }
+        .preview-image .frame-border.white { border-color: #f5f5f5; }
+        .preview-image .frame-border.natural { border-color: #8b7355; }
+        .preview-image .frame-border.walnut { border-color: #5d4037; }
+        .preview-image .frame-border.gold { border-color: #d4af37; }
+
+        .preview-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .upload-placeholder {
+            aspect-ratio: 3/4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-placeholder:hover {
+            border-color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .upload-placeholder i {
+            font-size: 3rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+        }
+
+        .upload-placeholder h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-placeholder p {
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .preview-price {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+        }
+
+        .preview-price .label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .preview-price .price {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--color-gold);
+        }
+
+        /* Options Panel */
+        .options-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .option-group {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .option-group h3 {
+            font-size: 1.125rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .option-group h3 i {
+            color: var(--color-gold);
+        }
+
+        /* Template Options */
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .template-option {
+            aspect-ratio: 3/4;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .template-option:hover,
+        .template-option.selected {
+            border-color: var(--color-gold);
+        }
+
+        .template-option.selected::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 24px;
+            height: 24px;
+            background: var(--color-gold);
+            color: var(--color-black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .template-option img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .template-option span {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0.5rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        /* Size Options */
+        .size-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .size-option {
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .size-option:hover,
+        .size-option.selected {
+            border-color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .size-option .size-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .size-option .size-price {
+            font-size: 0.875rem;
+            color: var(--color-gold);
+        }
+
+        /* Frame Options */
+        .frame-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .frame-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .frame-option:hover,
+        .frame-option.selected {
+            transform: scale(1.1);
+        }
+
+        .frame-option.selected::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .frame-option.black { background: #1a1a1a; border-color: #333; }
+        .frame-option.white { background: #f5f5f5; border-color: #ddd; }
+        .frame-option.natural { background: #8b7355; border-color: #a08060; }
+        .frame-option.walnut { background: #5d4037; border-color: #704030; }
+        .frame-option.gold { background: linear-gradient(135deg, #d4af37, #c5a028); border-color: #d4af37; }
+
+        .frame-option.selected.black { border-color: var(--color-gold); }
+        .frame-option.selected.white { border-color: var(--color-gold); }
+        .frame-option.selected.natural { border-color: var(--color-gold); }
+        .frame-option.selected.walnut { border-color: var(--color-gold); }
+
+        .frame-labels {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .frame-labels span {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            width: 50px;
+            text-align: center;
+        }
+
+        /* Text Input */
+        .text-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .text-input-group input,
+        .text-input-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--color-cream);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .text-input-group input:focus,
+        .text-input-group textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+
+        .text-input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Add to Cart Button */
+        .add-to-cart-section {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .quantity-selector label {
+            font-weight: 500;
+            font-size: 1rem;
+            color: var(--color-cream);
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .quantity-controls button {
+            width: 44px;
+            height: 44px;
+            background: rgba(212, 175, 55, 0.1);
+            border: none;
+            color: var(--color-gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .quantity-controls button:hover {
+            background: var(--color-gold);
+            color: var(--color-black);
+        }
+
+        .quantity-controls input {
+            width: 60px;
+            height: 44px;
+            border: none;
+            border-left: 1px solid rgba(212, 175, 55, 0.2);
+            border-right: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--color-cream);
+            text-align: center;
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .quantity-controls input:focus {
+            outline: none;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Remove number input arrows */
+        .quantity-controls input::-webkit-outer-spin-button,
+        .quantity-controls input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .quantity-controls input[type=number] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--color-gold);
+            border: none;
+            border-radius: 8px;
+            color: var(--color-black);
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--color-gold-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 6rem 0;
+            background: var(--color-surface);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* FAQ Section */
+        .custom-faq {
+            padding: 6rem 0;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .faq-item h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: var(--color-gold);
+        }
+
+        .faq-item p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--color-cream);
+            color: var(--color-black);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            color: var(--color-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .customizer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-area {
+                position: static;
+                order: -1;
+            }
+
+            .steps-grid,
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .step-card::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .customize-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .steps-grid,
+            .features-grid,
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .template-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .size-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>✨ Free shipping on orders over $75 | Use code TIMELESS10 for 10% off your first order ✨</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <a href="../index.html" class="logo">
+                Timeless
+            </a>
+            
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="shop.html?category=movies">Movies</a>
+                        <a href="shop.html?category=anime">Anime & Manga</a>
+                        <a href="shop.html?category=spotify">Spotify Playlists</a>
+                        <a href="shop.html?category=tv">TV Shows</a>
+                        <a href="shop.html?category=custom">Custom Orders</a>
+                        <a href="shop.html?category=gifts">Gift Sets</a>
+                        <a href="shop.html">View All</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="search-btn" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="account.html" class="account-btn" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="wishlist.html" class="wishlist-btn" aria-label="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <button class="cart-btn" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <ul>
+                <li><a href="shop.html">Shop All</a></li>
+                <li><a href="shop.html?category=movies">Movies</a></li>
+                <li><a href="shop.html?category=anime">Anime & Manga</a></li>
+                <li><a href="shop.html?category=spotify">Spotify Playlists</a></li>
+                <li><a href="shop.html?category=tv">TV Shows</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span class="subtotal-amount">$0.00</span>
+            </div>
+            <p class="cart-note">Shipping & taxes calculated at checkout</p>
+            <a href="checkout.html" class="btn btn-primary btn-full">Checkout</a>
+            <a href="cart.html" class="btn btn-secondary btn-full">View Cart</a>
+        </div>
+    </div>
+    <div class="cart-overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="customize-hero">
+        <div class="container">
+            <span class="hero-badge">Custom Orders</span>
+            <h1>Create Your <span>Perfect</span> Poster</h1>
+            <p class="hero-subtitle">
+                Upload your own image or choose from our templates. Customize size, frame, 
+                and more to create a truly unique piece of art.
+            </p>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Creating your custom poster is easy — just follow these simple steps</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Choose Your Design</h3>
+                    <p>Upload your own image or select from our curated templates for movies, anime, music, and more.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Select Size & Frame</h3>
+                    <p>Pick the perfect size for your space and choose from our premium frame options.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Add Personal Touch</h3>
+                    <p>Add custom text, quotes, or names to make your poster truly one-of-a-kind.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>We Create & Ship</h3>
+                    <p>Our artisans craft your poster with care and ship it safely to your door.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customizer Section -->
+    <section class="customizer-section">
+        <div class="container">
+            <div class="customizer-container">
+                <!-- Preview Area -->
+                <div class="preview-area">
+                    <div class="preview-frame">
+                        <div class="preview-image" id="previewImage">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h4>Upload Your Image</h4>
+                                <p>or choose a template below</p>
+                                <p style="margin-top: 0.5rem; font-size: 0.75rem;">JPG, PNG up to 25MB</p>
+                            </div>
+                            <img src="" alt="Preview" id="previewImg" style="display: none;">
+                            <div class="frame-border black" id="frameBorder"></div>
+                        </div>
+                        <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                        <div class="preview-price">
+                            <p class="label">Estimated Price</p>
+                            <p class="price" id="totalPrice">$49.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Options Panel -->
+                <div class="options-panel">
+                    <!-- Template Selection -->
+                    <div class="option-group">
+                        <h3><i class="fas fa-images"></i> Choose a Template</h3>
+                        <div class="template-grid">
+                            <div class="template-option" data-template="movie">
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=200" alt="Movie Template">
+                                <span>Movie Poster</span>
+                            </div>
+                            <div class="template-option" data-template="spotify">
+                                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200" alt="Spotify Template">
+                                <span>Spotify Style</span>
+                            </div>
+                            <div class="template-option" data-template="anime">
+                                <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=200" alt="Anime Template">
+                                <span>Anime Art</span>
+                            </div>
+                            <div class="template-option" data-template="minimal">
+                                <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=200" alt="Minimal Template">
+                                <span>Minimalist</span>
+                            </div>
+                            <div class="template-option" data-template="vintage">
+                                <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=200" alt="Vintage Template">
+                                <span>Vintage</span>
+                            </div>
+                            <div class="template-option" data-template="custom">
+                                <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=200" alt="Custom Template">
+                                <span>Custom Upload</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Size Selection -->
+                    <div class="option-group">
+                        <h3><i class="fas fa-ruler-combined"></i> Select Size</h3>
+                        <div class="size-options">
+                            <div class="size-option selected" data-size="8x10" data-price="39">
+                                <div class="size-name">8" × 10"</div>
+                                <div class="size-price">$39.00</div>
+                            </div>
+                            <div class="size-option" data-size="12x16" data-price="49">
+                                <div class="size-name">12" × 16"</div>
+                                <div class="size-price">$49.00</div>
+                            </div>
+                            <div class="size-option" data-size="18x24" data-price="69">
+                                <div class="size-name">18" × 24"</div>
+                                <div class="size-price">$69.00</div>
+                            </div>
+                            <div class="size-option" data-size="24x36" data-price="99">
+                                <div class="size-name">24" × 36"</div>
+                                <div class="size-price">$99.00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frame Selection -->
+                    <div class="option-group">
+                        <h3><i class="fas fa-border-all"></i> Choose Frame</h3>
+                        <div class="frame-options">
+                            <div class="frame-option black selected" data-frame="black" data-price="0" title="Black"></div>
+                            <div class="frame-option white" data-frame="white" data-price="0" title="White"></div>
+                            <div class="frame-option natural" data-frame="natural" data-price="10" title="Natural Oak (+$10)"></div>
+                            <div class="frame-option walnut" data-frame="walnut" data-price="15" title="Walnut (+$15)"></div>
+                            <div class="frame-option gold" data-frame="gold" data-price="20" title="Gold (+$20)"></div>
+                        </div>
+                        <div class="frame-labels">
+                            <span>Black</span>
+                            <span>White</span>
+                            <span>Oak</span>
+                            <span>Walnut</span>
+                            <span>Gold</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Text -->
+                    <div class="option-group">
+                        <h3><i class="fas fa-font"></i> Add Custom Text (Optional)</h3>
+                        <div class="text-input-group">
+                            <input type="text" id="customTitle" placeholder="Title or Name">
+                            <input type="text" id="customSubtitle" placeholder="Subtitle or Date">
+                            <textarea id="customMessage" placeholder="Additional message or quote..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Add to Cart -->
+                    <div class="add-to-cart-section">
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <div class="quantity-controls">
+                                <button type="button" id="decreaseQty">-</button>
+                                <input type="number" id="quantity" value="1" min="1" max="10">
+                                <button type="button" id="increaseQty">+</button>
+                            </div>
+                        </div>
+                        <button class="add-to-cart-btn" id="addToCartBtn">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart — <span id="cartPrice">$49.00</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Custom?</h2>
+                <p>Every custom poster is crafted with the same premium quality as our collection pieces</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-award"></i>
+                    <h3>Premium Quality</h3>
+                    <p>Museum-grade archival paper and professional printing for vivid, long-lasting colors.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <h3>Handcrafted Frames</h3>
+                    <p>Each frame is carefully assembled by our skilled artisans for a flawless finish.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Satisfaction Guarantee</h3>
+                    <p>Not happy with your order? We'll make it right or give you a full refund.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Secure Shipping</h3>
+                    <p>Every poster is carefully packaged to ensure it arrives in perfect condition.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="custom-faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Common Questions</h2>
+                <p>Everything you need to know about custom orders</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>What image formats do you accept?</h4>
+                    <p>We accept JPG, PNG, and TIFF files. For best results, upload images with at least 300 DPI resolution.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How long does production take?</h4>
+                    <p>Custom orders typically take 3-5 business days to produce, plus shipping time.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I preview before ordering?</h4>
+                    <p>Yes! You can see a preview of your design as you customize. We'll also send a proof for approval.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What if I'm not satisfied?</h4>
+                    <p>We offer a 100% satisfaction guarantee. If you're not happy, we'll reprint or refund your order.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Added to cart!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About Timeless</h4>
+                    <p>We transform your favorite movies, anime, music, and TV moments into stunning framed art pieces that last a lifetime.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/timeless_posters/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="inspiration.html">Inspiration</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="faq.html#shipping">Shipping Info</a></li>
+                        <li><a href="faq.html#returns">Returns & Exchanges</a></li>
+                        <li><a href="faq.html#sizing">Size Guide</a></li>
+                        <li><a href="faq.html#custom">Custom Orders</a></li>
+                        <li><a href="contact.html">Get in Touch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for exclusive offers and design inspiration.</p>
+                    <form class="footer-newsletter">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Timeless. All rights reserved. Made by <a href="https://www.instagram.com/fikrax.agency/" target="_blank" class="fikrax-link">FikraX</a></p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Customizer functionality
+        let selectedSize = { name: '12x16', price: 49 };
+        let selectedFrame = { name: 'black', price: 0 };
+        let quantity = 1;
+        let uploadedImage = null;
+
+        // Template selection
+        document.querySelectorAll('.template-option').forEach(template => {
+            template.addEventListener('click', function() {
+                document.querySelectorAll('.template-option').forEach(t => t.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                const templateType = this.dataset.template;
+                const img = this.querySelector('img').src;
+                
+                if (templateType === 'custom') {
+                    document.getElementById('imageUpload').click();
+                } else {
+                    showPreviewImage(img);
+                }
+            });
+        });
+
+        // Image upload
+        document.getElementById('uploadPlaceholder').addEventListener('click', () => {
+            document.getElementById('imageUpload').click();
+        });
+
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    showPreviewImage(e.target.result);
+                    uploadedImage = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function showPreviewImage(src) {
+            const placeholder = document.getElementById('uploadPlaceholder');
+            const previewImg = document.getElementById('previewImg');
+            
+            placeholder.style.display = 'none';
+            previewImg.src = src;
+            previewImg.style.display = 'block';
+        }
+
+        // Size selection
+        document.querySelectorAll('.size-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.size-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                selectedSize = {
+                    name: this.dataset.size,
+                    price: parseInt(this.dataset.price)
+                };
+                updatePrice();
+            });
+        });
+
+        // Frame selection
+        document.querySelectorAll('.frame-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.frame-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                selectedFrame = {
+                    name: this.dataset.frame,
+                    price: parseInt(this.dataset.price)
+                };
+                
+                // Update preview frame
+                const frameBorder = document.getElementById('frameBorder');
+                frameBorder.className = 'frame-border ' + this.dataset.frame;
+                
+                updatePrice();
+            });
+        });
+
+        // Quantity controls
+        document.getElementById('decreaseQty').addEventListener('click', () => {
+            if (quantity > 1) {
+                quantity--;
+                document.getElementById('quantity').value = quantity;
+                updatePrice();
+            }
+        });
+
+        document.getElementById('increaseQty').addEventListener('click', () => {
+            if (quantity < 10) {
+                quantity++;
+                document.getElementById('quantity').value = quantity;
+                updatePrice();
+            }
+        });
+
+        document.getElementById('quantity').addEventListener('change', function() {
+            quantity = Math.max(1, Math.min(10, parseInt(this.value) || 1));
+            this.value = quantity;
+            updatePrice();
+        });
+
+        // Update price
+        function updatePrice() {
+            const unitPrice = selectedSize.price + selectedFrame.price;
+            const total = unitPrice * quantity;
+            
+            document.getElementById('totalPrice').textContent = `$${total.toFixed(2)}`;
+            document.getElementById('cartPrice').textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Add to cart
+        document.getElementById('addToCartBtn').addEventListener('click', function() {
+            const customTitle = document.getElementById('customTitle').value;
+            const customSubtitle = document.getElementById('customSubtitle').value;
+            
+            const customItem = {
+                name: customTitle || 'Custom Poster',
+                price: selectedSize.price + selectedFrame.price,
+                image: uploadedImage || 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=400',
+                quantity: quantity,
+                size: selectedSize.name.replace('x', '" × ') + '"',
+                frame: selectedFrame.name.charAt(0).toUpperCase() + selectedFrame.name.slice(1),
+                finish: 'Matte',
+                customText: {
+                    title: customTitle,
+                    subtitle: customSubtitle,
+                    message: document.getElementById('customMessage').value
+                }
+            };
+
+            cart.addCustomItem(customItem);
+            updateCartUI();
+            openCart();
+        });
+
+        // Show toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Initialize price
+        updatePrice();
+    </script>
+</body>
+</html>

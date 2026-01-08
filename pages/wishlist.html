@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | Timeless</title>
+    <meta name="description" content="Your saved favorites at Timeless. Keep track of the custom framed posters you love.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Page Header */
+        .page-header {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.98) 0%, rgba(20, 20, 20, 0.95) 100%);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .page-header h1 i {
+            color: var(--color-gold);
+            margin-right: 1rem;
+        }
+
+        .page-header p {
+            color: var(--color-text-secondary);
+            font-size: 1.125rem;
+        }
+
+        /* Wishlist Section */
+        .wishlist-section {
+            padding: 5rem 0;
+            min-height: 50vh;
+        }
+
+        /* Empty State */
+        .empty-wishlist {
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .empty-wishlist-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+        }
+
+        .empty-wishlist-icon i {
+            font-size: 3rem;
+            color: var(--color-gold);
+        }
+
+        .empty-wishlist h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .empty-wishlist p {
+            color: var(--color-text-secondary);
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Wishlist Grid */
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Wishlist Item Card */
+        .wishlist-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .wishlist-item:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .wishlist-item-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+        }
+
+        .wishlist-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .wishlist-item:hover .wishlist-item-image img {
+            transform: scale(1.05);
+        }
+
+        .wishlist-item-actions {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .wishlist-item-actions button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-cream);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wishlist-item-actions button:hover {
+            background: var(--color-gold);
+            color: var(--color-black);
+            border-color: var(--color-gold);
+        }
+
+        .wishlist-item-actions .remove-btn:hover {
+            background: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+
+        .wishlist-item-info {
+            padding: 1.5rem;
+        }
+
+        .wishlist-item-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .wishlist-item-name {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .wishlist-item-name a {
+            color: var(--color-cream);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .wishlist-item-name a:hover {
+            color: var(--color-gold);
+        }
+
+        .wishlist-item-price {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .current-price {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-cream);
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            padding: 0.25rem 0.5rem;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--color-gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--color-gold);
+            color: var(--color-gold);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--color-gold);
+            color: var(--color-black);
+        }
+
+        .add-to-cart-btn.in-cart {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--color-gold);
+            color: var(--color-gold);
+        }
+
+        /* Stock Status */
+        .stock-status {
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stock-status.in-stock {
+            color: #4caf50;
+        }
+
+        .stock-status.low-stock {
+            color: #ff9800;
+        }
+
+        .stock-status.out-of-stock {
+            color: #f44336;
+        }
+
+        /* Wishlist Header Actions */
+        .wishlist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .wishlist-count {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+        }
+
+        .wishlist-count span {
+            color: var(--color-gold);
+            font-weight: 600;
+        }
+
+        .wishlist-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .wishlist-actions button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .clear-wishlist-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--color-text-secondary);
+        }
+
+        .clear-wishlist-btn:hover {
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+
+        .add-all-btn {
+            background: var(--color-gold);
+            border: 1px solid var(--color-gold);
+            color: var(--color-black);
+        }
+
+        .add-all-btn:hover {
+            background: var(--color-gold-dark);
+            border-color: var(--color-gold-dark);
+        }
+
+        /* Share Wishlist */
+        .share-wishlist {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .share-wishlist h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .share-wishlist p {
+            color: var(--color-text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .share-buttons a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-cream);
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .share-buttons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .share-buttons a.facebook:hover {
+            background: #1877f2;
+            border-color: #1877f2;
+        }
+
+        .share-buttons a.twitter:hover {
+            background: #1da1f2;
+            border-color: #1da1f2;
+        }
+
+        .share-buttons a.pinterest:hover {
+            background: #e60023;
+            border-color: #e60023;
+        }
+
+        .share-buttons a.email:hover {
+            background: var(--color-gold);
+            border-color: var(--color-gold);
+            color: var(--color-black);
+        }
+
+        .share-buttons a.copy-link:hover {
+            background: #6c757d;
+            border-color: #6c757d;
+        }
+
+        /* Recently Viewed */
+        .recently-viewed {
+            padding: 5rem 0;
+            background: rgba(255, 255, 255, 0.01);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .recently-viewed h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .recently-viewed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .recently-viewed-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .recently-viewed-item:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .recently-viewed-item img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        .recently-viewed-item .item-info {
+            padding: 1rem;
+        }
+
+        .recently-viewed-item .item-name {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .recently-viewed-item .item-name a {
+            color: var(--color-cream);
+            text-decoration: none;
+        }
+
+        .recently-viewed-item .item-price {
+            color: var(--color-gold);
+            font-weight: 600;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--color-cream);
+            color: var(--color-black);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            color: var(--color-gold);
+            font-size: 1.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .wishlist-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .wishlist-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .wishlist-item-info {
+                padding: 1rem;
+            }
+
+            .wishlist-item-name {
+                font-size: 1rem;
+            }
+
+            .wishlist-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .share-wishlist {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>✨ Free shipping on orders over $75 | Use code TIMELESS10 for 10% off your first order ✨</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <a href="../index.html" class="logo">
+                Timeless
+            </a>
+            
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="shop.html?category=movies">Movies</a>
+                        <a href="shop.html?category=anime">Anime & Manga</a>
+                        <a href="shop.html?category=spotify">Spotify Playlists</a>
+                        <a href="shop.html?category=tv">TV Shows</a>
+                        <a href="shop.html?category=custom">Custom Orders</a>
+                        <a href="shop.html?category=gifts">Gift Sets</a>
+                        <a href="shop.html">View All</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="search-btn" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="account.html" class="account-btn" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="wishlist.html" class="wishlist-btn active" aria-label="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <button class="cart-btn" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <ul>
+                <li><a href="shop.html">Shop All</a></li>
+                <li><a href="shop.html?category=movies">Movies</a></li>
+                <li><a href="shop.html?category=anime">Anime & Manga</a></li>
+                <li><a href="shop.html?category=spotify">Spotify Playlists</a></li>
+                <li><a href="shop.html?category=tv">TV Shows</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="inspiration.html">Inspiration</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span class="subtotal-amount">$0.00</span>
+            </div>
+            <p class="cart-note">Shipping & taxes calculated at checkout</p>
+            <a href="checkout.html" class="btn btn-primary btn-full">Checkout</a>
+            <a href="cart.html" class="btn btn-secondary btn-full">View Cart</a>
+        </div>
+    </div>
+    <div class="cart-overlay"></div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-heart"></i> My Wishlist</h1>
+            <p>Save your favorite pieces for later</p>
+        </div>
+    </section>
+
+    <!-- Wishlist Section -->
+    <section class="wishlist-section">
+        <div class="container">
+            <!-- Wishlist Header (shown when items exist) -->
+            <div class="wishlist-header" id="wishlistHeader" style="display: none;">
+                <p class="wishlist-count"><span id="itemCount">0</span> items in your wishlist</p>
+                <div class="wishlist-actions">
+                    <button class="clear-wishlist-btn" onclick="clearWishlist()">
+                        <i class="fas fa-trash-alt"></i> Clear All
+                    </button>
+                    <button class="add-all-btn" onclick="addAllToCart()">
+                        <i class="fas fa-shopping-bag"></i> Add All to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wishlist Grid -->
+            <div class="wishlist-grid" id="wishlistGrid">
+                <!-- Items will be loaded dynamically -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-wishlist" id="emptyWishlist">
+                <div class="empty-wishlist-icon">
+                    <i class="far fa-heart"></i>
+                </div>
+                <h2>Your wishlist is empty</h2>
+                <p>Start adding pieces you love by clicking the heart icon on any product.</p>
+                <a href="shop.html" class="btn btn-primary">Explore Collection</a>
+            </div>
+
+            <!-- Share Wishlist -->
+            <div class="share-wishlist" id="shareWishlist" style="display: none;">
+                <h3>Share Your Wishlist</h3>
+                <p>Share your favorite pieces with friends and family</p>
+                <div class="share-buttons">
+                    <a href="#" class="facebook" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="twitter" title="Share on Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="pinterest" title="Share on Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#" class="email" title="Share via Email"><i class="fas fa-envelope"></i></a>
+                    <a href="#" class="copy-link" title="Copy Link" onclick="copyWishlistLink(event)"><i class="fas fa-link"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed -->
+    <section class="recently-viewed" id="recentlyViewed" style="display: none;">
+        <div class="container">
+            <h2>Recently Viewed</h2>
+            <div class="recently-viewed-grid" id="recentlyViewedGrid">
+                <!-- Items will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Item added to cart</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About Timeless</h4>
+                    <p>We transform your favorite movies, anime, music, and TV moments into stunning framed art pieces that last a lifetime.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/timeless_posters/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="inspiration.html">Inspiration</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="faq.html#shipping">Shipping Info</a></li>
+                        <li><a href="faq.html#returns">Returns & Exchanges</a></li>
+                        <li><a href="faq.html#sizing">Size Guide</a></li>
+                        <li><a href="faq.html#custom">Custom Orders</a></li>
+                        <li><a href="contact.html">Get in Touch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for exclusive offers and design inspiration.</p>
+                    <form class="footer-newsletter">
+                        <input type="email" placeholder="Your email">
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Timeless. All rights reserved. Made by <a href="https://www.instagram.com/fikrax.agency/" target="_blank" class="fikrax-link">FikraX</a></p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/data.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Wishlist functionality - uses the same storage as cart.js (timeless_wishlist)
+        class WishlistPage {
+            constructor() {
+                // Load wishlist IDs from the same storage key used by cart.js
+                this.items = this.loadItems();
+                this.init();
+            }
+
+            loadItems() {
+                try {
+                    const saved = localStorage.getItem('timeless_wishlist');
+                    return saved ? JSON.parse(saved) : [];
+                } catch (e) {
+                    console.error('Error loading wishlist:', e);
+                    return [];
+                }
+            }
+
+            init() {
+                this.render();
+                this.loadRecentlyViewed();
+                this.updateWishlistCount();
+            }
+
+            render() {
+                const grid = document.getElementById('wishlistGrid');
+                const emptyState = document.getElementById('emptyWishlist');
+                const header = document.getElementById('wishlistHeader');
+                const shareSection = document.getElementById('shareWishlist');
+                const itemCount = document.getElementById('itemCount');
+
+                // Get actual products from product IDs
+                const wishlistProducts = this.items
+                    .map(id => products.find(p => p.id === id))
+                    .filter(Boolean);
+
+                if (wishlistProducts.length === 0) {
+                    grid.innerHTML = '';
+                    emptyState.style.display = 'block';
+                    header.style.display = 'none';
+                    shareSection.style.display = 'none';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+                header.style.display = 'flex';
+                shareSection.style.display = 'block';
+                itemCount.textContent = wishlistProducts.length;
+
+                grid.innerHTML = wishlistProducts.map(product => {
+                    const hasDiscount = product.originalPrice && product.originalPrice > product.price;
+                    const discountPercent = hasDiscount ? Math.round((1 - product.price / product.originalPrice) * 100) : 0;
+
+                    return `
+                        <div class="wishlist-item" data-id="${product.id}">
+                            <div class="wishlist-item-image">
+                                <img src="${product.image}" alt="${product.name}">
+                                <div class="wishlist-item-actions">
+                                    <button class="remove-btn" onclick="wishlistPage.removeItem(${product.id})" title="Remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="wishlist-item-info">
+                                <p class="wishlist-item-category">${product.category}</p>
+                                <h3 class="wishlist-item-name">
+                                    <a href="product.html?id=${product.id}">${product.name}</a>
+                                </h3>
+                                <div class="wishlist-item-price">
+                                    <span class="current-price">$${product.price.toFixed(2)}</span>
+                                    ${hasDiscount ? `<span class="original-price">$${product.originalPrice.toFixed(2)}</span>` : ''}
+                                    ${hasDiscount ? `<span class="discount-badge">-${discountPercent}%</span>` : ''}
+                                </div>
+                                <div class="stock-status in-stock">
+                                    <i class="fas fa-check-circle"></i> In Stock
+                                </div>
+                                <button class="add-to-cart-btn" onclick="wishlistPage.addToCart(${product.id})">
+                                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            addItem(productId) {
+                if (!this.items.includes(productId)) {
+                    this.items.push(productId);
+                    this.save();
+                    this.render();
+                    this.showToast('Added to wishlist');
+                }
+            }
+
+            removeItem(productId) {
+                this.items = this.items.filter(id => id !== productId);
+                this.save();
+                this.render();
+                this.updateWishlistCount();
+                this.showToast('Removed from wishlist');
+            }
+
+            addToCart(productId) {
+                const product = products.find(p => p.id === productId);
+                if (product) {
+                    cart.addItem(product, {
+                        size: product.sizes[0],
+                        frame: product.frames[0],
+                        finish: product.finishes[0]
+                    });
+                    this.showToast('Added to cart');
+                }
+            }
+
+            save() {
+                localStorage.setItem('timeless_wishlist', JSON.stringify(this.items));
+                this.updateWishlistCount();
+            }
+
+            updateWishlistCount() {
+                document.querySelectorAll('.wishlist-count').forEach(el => {
+                    el.textContent = this.items.length;
+                });
+            }
+
+            showToast(message) {
+                const toast = document.getElementById('toast');
+                const toastMessage = document.getElementById('toastMessage');
+                toastMessage.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+
+            loadRecentlyViewed() {
+                const recentlyViewed = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+                const section = document.getElementById('recentlyViewed');
+                const grid = document.getElementById('recentlyViewedGrid');
+
+                if (recentlyViewed.length === 0) {
+                    section.style.display = 'none';
+                    return;
+                }
+
+                section.style.display = 'block';
+                grid.innerHTML = recentlyViewed.slice(0, 6).map(item => {
+                    const product = products.find(p => p.id === item.id) || item;
+                    return `
+                        <div class="recently-viewed-item">
+                            <a href="product.html?id=${product.id}">
+                                <img src="${product.image}" alt="${product.name}">
+                            </a>
+                            <div class="item-info">
+                                <p class="item-name"><a href="product.html?id=${product.id}">${product.name}</a></p>
+                                <p class="item-price">$${product.price.toFixed(2)}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Initialize wishlist page
+        const wishlistPage = new WishlistPage();
+
+        // Global functions
+        function clearWishlist() {
+            if (confirm('Are you sure you want to clear your wishlist?')) {
+                wishlistPage.items = [];
+                wishlistPage.save();
+                wishlistPage.render();
+            }
+        }
+
+        function addAllToCart() {
+            wishlistPage.items.forEach(productId => {
+                wishlistPage.addToCart(productId);
+            });
+            wishlistPage.showToast('All items added to cart');
+        }
+
+        function copyWishlistLink(e) {
+            e.preventDefault();
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                wishlistPage.showToast('Link copied to clipboard');
+            });
+        }
+    </script>
+</body>
+</html>

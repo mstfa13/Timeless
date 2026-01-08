@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Timeless - Premium custom framed posters featuring movies, anime, TV shows, and Spotify playlists. Create your perfect personalized art piece.">
+    <meta name="keywords" content="custom posters, framed art, movie posters, anime posters, spotify playlist art, personalized gifts">
+    <title>Timeless | Custom Framed Posters & Personalized Art</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>✨ Free shipping on orders over $75 | Use code TIMELESS10 for 10% off your first order ✨</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <a href="index.html" class="logo">
+                Timeless
+            </a>
+            
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="pages/shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="pages/shop.html?category=movies">Movies</a>
+                        <a href="pages/shop.html?category=anime">Anime & Manga</a>
+                        <a href="pages/shop.html?category=spotify">Spotify Playlists</a>
+                        <a href="pages/shop.html?category=tv">TV Shows</a>
+                        <a href="pages/shop.html?category=custom">Custom Orders</a>
+                        <a href="pages/shop.html?category=gifts">Gift Sets</a>
+                        <a href="pages/shop.html">View All</a>
+                    </div>
+                </li>
+                <li><a href="pages/about.html">About</a></li>
+                <li><a href="pages/inspiration.html">Inspiration</a></li>
+                <li><a href="pages/contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="search-btn" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="pages/account.html" class="account-btn" aria-label="Account">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="pages/wishlist.html" class="wishlist-btn" aria-label="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <button class="cart-btn" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <ul>
+                <li><a href="pages/shop.html">Shop All</a></li>
+                <li><a href="pages/shop.html?category=movies">Movies</a></li>
+                <li><a href="pages/shop.html?category=anime">Anime & Manga</a></li>
+                <li><a href="pages/shop.html?category=spotify">Spotify Playlists</a></li>
+                <li><a href="pages/shop.html?category=tv">TV Shows</a></li>
+                <li><a href="pages/about.html">About</a></li>
+                <li><a href="pages/inspiration.html">Inspiration</a></li>
+                <li><a href="pages/faq.html">FAQ</a></li>
+                <li><a href="pages/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="search-modal">
+        <div class="search-modal-content">
+            <button class="close-search"><i class="fas fa-times"></i></button>
+            <h2>Search</h2>
+            <form class="search-form">
+                <input type="text" placeholder="Search for posters, movies, anime..." id="search-input">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+            <div class="search-suggestions">
+                <h4>Popular Searches</h4>
+                <div class="suggestion-tags">
+                    <a href="pages/shop.html?search=pulp+fiction">Pulp Fiction</a>
+                    <a href="pages/shop.html?search=attack+on+titan">Attack on Titan</a>
+                    <a href="pages/shop.html?search=stranger+things">Stranger Things</a>
+                    <a href="pages/shop.html?search=spotify+playlist">Spotify Playlist</a>
+                    <a href="pages/shop.html?search=studio+ghibli">Studio Ghibli</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will be dynamically inserted here -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <a href="pages/shop.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span class="subtotal-amount">$0.00</span>
+            </div>
+            <p class="cart-note">Shipping & taxes calculated at checkout</p>
+            <a href="pages/checkout.html" class="btn btn-primary btn-full">Checkout</a>
+            <a href="pages/cart.html" class="btn btn-secondary btn-full">View Cart</a>
+        </div>
+    </div>
+    <div class="cart-overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title fade-in">Timeless</h1>
+            <p class="hero-subtitle fade-in-delay">Frame Your Favorite Moments</p>
+            <p class="hero-description fade-in-delay-2">Premium custom posters featuring your beloved movies, anime, music, and more. Each piece is crafted to capture the essence of what makes your memories eternal.</p>
+            <div class="hero-buttons fade-in-delay-3">
+                <a href="pages/shop.html" class="btn btn-primary">Shop Collection</a>
+                <a href="pages/customize.html" class="btn btn-secondary">Create Custom</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll to explore</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="collections">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Collections</h2>
+                <p>Explore our curated selection of premium framed posters</p>
+            </div>
+            <div class="collections-grid">
+                <a href="pages/shop.html?category=movies" class="collection-card">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600" alt="Movies Collection">
+                    </div>
+                    <div class="collection-info">
+                        <h3>Movies</h3>
+                        <p>Classic & contemporary cinema</p>
+                        <span class="collection-link">Explore <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                <a href="pages/shop.html?category=anime" class="collection-card">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600" alt="Anime Collection">
+                    </div>
+                    <div class="collection-info">
+                        <h3>Anime & Manga</h3>
+                        <p>Iconic scenes & characters</p>
+                        <span class="collection-link">Explore <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                <a href="pages/shop.html?category=spotify" class="collection-card">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=600" alt="Spotify Collection">
+                    </div>
+                    <div class="collection-info">
+                        <h3>Spotify Playlists</h3>
+                        <p>Scannable playlist art</p>
+                        <span class="collection-link">Explore <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+                <a href="pages/shop.html?category=tv" class="collection-card">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=600" alt="TV Shows Collection">
+                    </div>
+                    <div class="collection-info">
+                        <h3>TV Shows</h3>
+                        <p>Memorable series moments</p>
+                        <span class="collection-link">Explore <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="best-sellers">
+        <div class="container">
+            <div class="section-header">
+                <h2>Best Sellers</h2>
+                <p>Our most loved pieces</p>
+                <a href="pages/shop.html?sort=bestsellers" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-carousel">
+                <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="products-grid" id="bestsellers-grid">
+                    <!-- Products will be dynamically loaded -->
+                </div>
+                <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Create your perfect poster in 3 simple steps</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Choose Your Design</h3>
+                    <p>Browse our collection or create a custom design with your favorite movie, anime, TV show, or Spotify playlist.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Customize It</h3>
+                    <p>Select your frame style, size, and paper finish. Add personal touches like dates, quotes, or special text.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Receive & Enjoy</h3>
+                    <p>We carefully craft and ship your custom poster. Unwrap and display your timeless piece of art.</p>
+                </div>
+            </div>
+            <div class="cta-center">
+                <a href="pages/customize.html" class="btn btn-primary btn-large">Start Creating</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Product -->
+    <section class="featured-product">
+        <div class="container">
+            <div class="featured-grid">
+                <div class="featured-images">
+                    <div class="main-image">
+                        <img src="https://images.unsplash.com/photo-1598387181032-a3103a2db5b3?w=800" alt="Custom Spotify Poster">
+                    </div>
+                    <div class="thumbnail-images">
+                        <img src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=200" alt="Spotify Poster Detail 1">
+                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=200" alt="Spotify Poster Detail 2">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200" alt="Spotify Poster Detail 3">
+                    </div>
+                </div>
+                <div class="featured-info">
+                    <span class="featured-badge">Most Popular</span>
+                    <h2>Custom Spotify Playlist Poster</h2>
+                    <div class="featured-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span>4.9 (2,847 reviews)</span>
+                    </div>
+                    <p class="featured-description">Transform your favorite playlist into a stunning piece of wall art. Each poster features a scannable Spotify code that plays your playlist when scanned. Perfect for gifts or personal enjoyment.</p>
+                    <div class="featured-price">
+                        <span class="price">From $29.99</span>
+                    </div>
+                    <ul class="featured-features">
+                        <li><i class="fas fa-check"></i> Scannable Spotify code</li>
+                        <li><i class="fas fa-check"></i> Premium 200gsm paper</li>
+                        <li><i class="fas fa-check"></i> Multiple frame options</li>
+                        <li><i class="fas fa-check"></i> Ships within 3-5 days</li>
+                    </ul>
+                    <a href="pages/customize.html?type=spotify" class="btn btn-primary btn-large">Create Your Own</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Join thousands of happy customers</p>
+            </div>
+            <div class="testimonials-carousel">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"I ordered a custom Spotify poster for my boyfriend's birthday and he absolutely loved it! The quality is amazing and it arrived faster than expected. Will definitely order again!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Sarah M.">
+                        <div>
+                            <h4>Sarah M.</h4>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The Attack on Titan poster I got is now the centerpiece of my room. The frame quality is exceptional and the print is crystal clear. Timeless really lives up to their name!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="James K.">
+                        <div>
+                            <h4>James K.</h4>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>"Bought the Pulp Fiction poster for my home theater and it looks absolutely stunning. The minimalist design fits perfectly with the aesthetic I was going for. Highly recommend!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" alt="Emily R.">
+                        <div>
+                            <h4>Emily R.</h4>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Gallery -->
+    <section class="instagram-gallery">
+        <div class="section-header">
+            <h2>#TimelessWalls</h2>
+            <p>See how our customers style their Timeless pieces</p>
+        </div>
+        <div class="gallery-grid">
+            <a href="https://www.instagram.com/timeless_posters/" target="_blank" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e35a6?w=400" alt="Customer Photo 1">
+                <div class="gallery-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </a>
+            <a href="https://www.instagram.com/timeless_posters/" target="_blank" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400" alt="Customer Photo 2">
+                <div class="gallery-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </a>
+            <a href="https://www.instagram.com/timeless_posters/" target="_blank" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=400" alt="Customer Photo 3">
+                <div class="gallery-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </a>
+            <a href="https://www.instagram.com/timeless_posters/" target="_blank" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400" alt="Customer Photo 4">
+                <div class="gallery-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </a>
+            <a href="https://www.instagram.com/timeless_posters/" target="_blank" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400" alt="Customer Photo 5">
+                <div class="gallery-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </a>
+            <a href="https://www.instagram.com/timeless_posters/" target="_blank" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400" alt="Customer Photo 6">
+                <div class="gallery-overlay">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </a>
+        </div>
+        <div class="cta-center">
+            <a href="https://www.instagram.com/timeless_posters/" target="_blank" class="btn btn-secondary">Follow @timeless_posters</a>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Join the Timeless Community</h2>
+                <p>Subscribe to receive exclusive offers, new collection announcements, and design inspiration.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+                <p class="newsletter-note">By subscribing, you agree to receive marketing emails. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">Timeless</a>
+                    <p>Premium custom framed posters celebrating your favorite moments in movies, anime, music, and more.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/timeless_posters/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="pages/shop.html?category=movies">Movies</a></li>
+                        <li><a href="pages/shop.html?category=anime">Anime & Manga</a></li>
+                        <li><a href="pages/shop.html?category=spotify">Spotify Playlists</a></li>
+                        <li><a href="pages/shop.html?category=tv">TV Shows</a></li>
+                        <li><a href="pages/shop.html?category=custom">Custom Orders</a></li>
+                        <li><a href="pages/shop.html?category=gifts">Gift Sets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="pages/faq.html">FAQ</a></li>
+                        <li><a href="pages/shipping.html">Shipping & Returns</a></li>
+                        <li><a href="pages/size-guide.html">Size Guide</a></li>
+                        <li><a href="pages/frame-care.html">Frame Care</a></li>
+                        <li><a href="pages/contact.html">Contact Us</a></li>
+                        <li><a href="pages/track-order.html">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="pages/about.html">About Us</a></li>
+                        <li><a href="pages/blog.html">Blog</a></li>
+                        <li><a href="pages/reviews.html">Reviews</a></li>
+                        <li><a href="pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="pages/terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Timeless. All rights reserved. Made by <a href="https://www.instagram.com/fikrax.agency/" target="_blank" class="fikrax-link">FikraX</a></p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
